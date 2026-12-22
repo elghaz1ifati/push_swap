@@ -15,6 +15,7 @@
 
 # include <stdlib.h>
 # include <unistd.h>
+# include <limits.h>
 
 t_node	*new_node(int cxontent);
 void	add_back(t_stack *stack, t_node *node);
@@ -59,5 +60,14 @@ typedef struct s_bench
 	int		total;
 	double	disorder;
 }	t_bench;
+
+/* utils */
+int		ft_strlen(const char *s);
+int		ft_strcmp(const char *a, const char *b);
+void	ft_putstr_fd(const char *s, int fd);
+void	ft_putnbr_fd(int n, int fd);
+
+/* parsing */
+int		ft_atoi_safe(const char *s, int *out);
 
 #endif
