@@ -6,12 +6,11 @@
 /*   By: fatel-gh <fatel-gh@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 10:06:50 by fatel-gh          #+#    #+#             */
-/*   Updated: 2026/12/22 13:53:50 by fatel-gh         ###   ########.fr       */
+/*   Updated: 2026/12/22 16:58:54 by fatel-gh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/push_swap.h"
-#include <stdio.h>
 
 // typedef struct	s_node
 // {
@@ -48,10 +47,26 @@ void	add_back(t_stack *stack, t_node *node)
 		return ;
 	node->next = NULL;
 	node->prev = stack->tail;
-	if (stack->tail == NULL)
+	if (!stack->tail)
 		stack->head = node;
 	else
 		stack->tail->next = node;
 	stack->tail = node;
 	stack->size++;
 }
+
+void	push_front(t_stack *stack, t_node *node)
+{
+	if (!stack || !node)
+		return ;
+	node->prev = NULL;
+	node->next = stack->head;
+	if (!stack->head)
+		stack->tail = node;
+	else
+		stack->head->prev = node;
+	stack->head = node;
+	stack->size++;
+}
+
+
