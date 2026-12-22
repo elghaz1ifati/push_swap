@@ -17,12 +17,6 @@
 # include <unistd.h>
 # include <limits.h>
 
-t_node	*new_node(int cxontent);
-void	add_back(t_stack *stack, t_node *node);
-void	push_front(t_stack *stack, t_node *node);
-t_node	*pop_front(t_stack *stack);
-void	free_stack(t_stack *stack);
-
 typedef struct s_flags
 {
 	int	bench;
@@ -61,7 +55,6 @@ typedef struct s_bench
 	double	disorder;
 }	t_bench;
 
-/* utils */
 int		ft_strlen(const char *s);
 int		ft_strcmp(const char *a, const char *b);
 void	ft_putstr_fd(const char *s, int fd);
@@ -69,5 +62,12 @@ void	ft_putnbr_fd(int n, int fd);
 
 /* parsing */
 int		ft_atoi_safe(const char *s, int *out);
+
+// stack
+t_node	*new_node(int content);
+void	add_back(t_stack *stack, t_node *node);
+void	push_front(t_stack *stack, t_node *node);
+t_node	*pop_front(t_stack *stack);
+void	free_stack(t_stack *stack);
 
 #endif
