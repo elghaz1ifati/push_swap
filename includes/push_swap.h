@@ -55,7 +55,7 @@ typedef struct s_bench
 	double	disorder;
 }	t_bench;
 
-t_node	*new_node(int cxontent);
+t_node	*new_node(int content);
 void	add_back(t_stack *stack, t_node *node);
 void	push_front(t_stack *stack, t_node *node);
 t_node	*pop_front(t_stack *stack);
