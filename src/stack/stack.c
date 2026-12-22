@@ -6,7 +6,7 @@
 /*   By: fatel-gh <fatel-gh@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 10:06:50 by fatel-gh          #+#    #+#             */
-/*   Updated: 2026/12/22 16:58:54 by fatel-gh         ###   ########.fr       */
+/*   Updated: 2026/12/22 17:10:44 by fatel-gh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,4 +69,20 @@ void	push_front(t_stack *stack, t_node *node)
 	stack->size++;
 }
 
+t_node	*pop_front(t_stack *stack)
+{
+	t_node	node;
 
+	if (!stack || !stack->head)
+		return (NULL);
+	node = stack->head;
+	stack->head = node->next;
+	if (stack->head)
+		stack->head->prev = NULL;
+	else
+		stack->tail = NULL;
+	node->next = NULL;
+	node->prev = NULL;
+	stack->size--;
+	return (node);
+}
