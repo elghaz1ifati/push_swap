@@ -16,6 +16,12 @@
 # include <stdlib.h>
 # include <unistd.h>
 
+t_node	*new_node(int cxontent);
+void	add_back(t_stack *stack, t_node *node);
+void	push_front(t_stack *stack, t_node *node);
+t_node	*pop_front(t_stack *stack);
+void	free_stack(t_stack *stack);
+
 typedef struct s_flags
 {
 	int	bench;
