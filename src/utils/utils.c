@@ -12,12 +12,6 @@
 
 #include "../../includes/push_swap.h"
 
-/* Free all nodes + the stack struct itself. */
-void	free_stack(t_stack *s)
-{
-	(void)s;
-}
-
 /* Convenience wrapper: free both stacks. */
 void	free_all(t_stack *a, t_stack *b)
 {
