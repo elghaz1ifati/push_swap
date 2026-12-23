@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   bench.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fatel-gh <fatel-gh@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: anouisse <anouisse@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:02:19 by fatel-gh          #+#    #+#             */
-/*   Updated: 2026/12/07 16:38:14 by fatel-gh         ###   ########.fr       */
+/*   Updated: 2026/12/22 15:57:50 by anouisse         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/push_swap.h"
+#include "../includes/push_swap.h"
 
 /* Zero all counters in the bench struct. */
 void	bench_init(t_bench *bench)

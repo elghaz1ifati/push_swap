@@ -6,7 +6,7 @@
 /*   By: fatel-gh <fatel-gh@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:02:19 by fatel-gh          #+#    #+#             */
-/*   Updated: 2026/12/07 16:40:14 by fatel-gh         ###   ########.fr       */
+/*   Updated: 2026/12/23 17:53:00 by fatel-gh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,10 +33,3 @@ int	is_sorted(t_stack *a)
 	return (0);
 }
 
-/* Checked atoi: returns 1 on success (writes *out), 0 on failure. */
-int	ft_atoi_safe(const char *s, int *out)
-{
-	(void)s;
-	(void)out;
-	return (0);
-}
