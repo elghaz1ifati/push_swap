@@ -6,26 +6,11 @@
 /*   By: fatel-gh <fatel-gh@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 10:06:50 by fatel-gh          #+#    #+#             */
-/*   Updated: 2026/12/22 17:17:05 by fatel-gh         ###   ########.fr       */
+/*   Updated: 2026/12/24 17:06:18 by fatel-gh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/push_swap.h"
-
-// typedef struct	s_node
-// {
-// 	int				value;
-// 	int				index;
-// 	struct s_node	*next;
-// 	struct s_node	*prev;
-// }	t_node;
-
-// typedef struct s_stack
-// {
-// 	t_node	*head;
-// 	t_node	*tail;
-// 	int		size;
-// }	t_stack;
 
 t_node	*new_node(int content)
 {
