@@ -51,7 +51,7 @@ static void	print_op(t_op op)
 	count = 0;
 	while (ops[op][count])
 		count++;
-	write (1, ops[op], count);
+	write(1, ops[op], count);
 }
 
 void	do_op(t_data *data, t_op op)
