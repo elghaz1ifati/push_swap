@@ -38,22 +38,28 @@ typedef struct s_stack
 	int		size;
 }	t_stack;
 
-typedef struct s_bench
+typedef enum e_op
 {
-	int		sa;
-	int		sb;
-	int		ss;
-	int		pa;
-	int		pb;
-	int		ra;
-	int		rb;
-	int		rr;
-	int		rra;
-	int		rrb;
-	int		rrr;
-	int		total;
-	double	disorder;
-}	t_bench;
+	SA,
+	SB,
+	SS,
+	PA,
+	PB,
+	RA,
+	RB,
+	RR,
+	RRA,
+	RRB,
+	RRR
+}	t_op;
+
+typedef struct s_data
+{
+	t_stack	a;
+	t_stack	b;
+	t_flags	flags;
+	int		ops[11];
+}	t_data;
 
 int		ft_strlen(const char *s);
 int		ft_strcmp(const char *a, const char *b);
@@ -70,4 +76,6 @@ void	push_front(t_stack *stack, t_node *node);
 t_node	*pop_front(t_stack *stack);
 void	free_stack(t_stack *stack);
 
+void	swap(t_stack *stack);
+void	push(t_stack *src, t_stack *dst);
 #endif
