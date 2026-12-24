@@ -81,4 +81,5 @@ void	push(t_stack *src, t_stack *dst);
 void	rotate(t_stack *stack);
 void	rev_rotate(t_stack *stack);
 void	apply_op(t_data *data, t_op op);
+void	do_op(t_data *data, t_op op);
 #endif
