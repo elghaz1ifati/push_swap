@@ -26,5 +26,37 @@ static void	apply_sw_psh(t_data *data, t_op op)
 
 static void	apply_rotate(t_data *data, t_op op)
 {
-	// samad
+	if (op == RA || op == RR)
+		rotate(&data->a);
+	if (op == RB || op == RR)
+		rotate(&data->b);
+	if (op == RRA || op == RRR)
+		rev_rotate(&data->a);
+	if (op == RRB || op == RRR)
+		rev_rotate(&data->b);
+}
+
+void	apply_op(t_data *data, t_op op)
+{
+	apply_sw_psh(data, op);
+	apply_rotate(data, op);
+}
+
+static void	print_op(t_op op)
+{
+	static const char	*ops[11] = {"sa\n", "sb\n", "ss\n", "pa\n", "pb\n",
+		"ra\n", "rb\n", "rr\n", "rra\n", "rrb\n", "rrr\n"};
+	int					count;
+
+	count = 0;
+	while (ops[op][count])
+		count++;
+	write (1, ops[op], count);
+}
+
+void	do_op(t_data *data, t_op op)
+{
+	apply_op(data, op);
+	print_op(op);
+	data->ops[op]++;
 }
