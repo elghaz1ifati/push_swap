@@ -87,8 +87,8 @@ void	assign_indexes(t_stack *a);
 
 // algo
 void	sort_three(t_data *data);
-void	sort_small(t_data *data);
-int	find_min_pos(t_stack *a);
+void	sort_simple(t_data *data);
+int		find_min_pos(t_stack *a);
 void	bring_to_top(t_data *data, int pos);
 
 #endif
