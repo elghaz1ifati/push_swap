@@ -6,7 +6,7 @@
 /*   By: fatel-gh <fatel-gh@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 19:17:14 by fatel-gh          #+#    #+#             */
-/*   Updated: 2026/12/25 19:39:59 by fatel-gh         ###   ########.fr       */
+/*   Updated: 2026/12/25 20:22:46 by fatel-gh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,3 +26,4 @@ void	sort_three(t_data *data)
 	if (a->head->index > a->head->next->index)
 		do_op(data, SA);
 }
+
