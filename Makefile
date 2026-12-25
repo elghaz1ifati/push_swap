@@ -14,7 +14,7 @@ OBJECTS = $(SOURCES:.c=.o)
 all: $(NAME)
 
 $(NAME): $(OBJECTS)
-	$(NAME) $(OBJECTS) -o $(NAME)
+	$(COMPILER) $(FLAGS) $(OBJECTS) -o $(NAME)
 
 %.o:%.c
 	$(COMPILER) $(FLAGS) -c $< -o $@
