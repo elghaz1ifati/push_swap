@@ -1,16 +1,20 @@
-NAME = push_swap.a
+NAME = push_swap
 COMPILER = cc
 FLAGS = -Wextra -Wall -Werror
-ARCHIVE = ar -rcs
 REMOVE = rm -f
-SOURCES = src/operations/push.c src/operations/swap.c src/operations/do_op.c\
-	src/stack/stack.c src/stack/index.c
+SOURCES = src/operations/push.c \
+	src/operations/swap.c \
+	src/operations/do_op.c \
+	src/stack/stack.c \
+	src/stack/index.c \
+	src/algorithms/small.c \
+	src/algorithms/simple.c
 OBJECTS = $(SOURCES:.c=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJECTS)
-	$(ARCHIVE) $(NAME) $(OBJECTS)
+	$(NAME) $(OBJECTS) -o $(NAME)
 
 %.o:%.c
 	$(COMPILER) $(FLAGS) -c $< -o $@
