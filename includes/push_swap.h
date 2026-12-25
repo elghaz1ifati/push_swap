@@ -76,6 +76,7 @@ void	push_front(t_stack *stack, t_node *node);
 t_node	*pop_front(t_stack *stack);
 void	free_stack(t_stack *stack);
 
+// ops
 void	swap(t_stack *stack);
 void	push(t_stack *src, t_stack *dst);
 void	rotate(t_stack *stack);
@@ -83,4 +84,11 @@ void	rev_rotate(t_stack *stack);
 void	apply_op(t_data *data, t_op op);
 void	do_op(t_data *data, t_op op);
 void	assign_indexes(t_stack *a);
+
+// algo
+void	sort_three(t_data *data);
+void	sort_small(t_data *data);
+int	find_min_pos(t_stack *a);
+void	bring_to_top(t_data *data, int pos);
+
 #endif
