@@ -90,5 +90,7 @@ void	sort_three(t_data *data);
 void	sort_simple(t_data *data);
 int		find_min_pos(t_stack *a);
 void	bring_to_top(t_data *data, int pos);
+int		is_sorted(t_stack *a);
+void	sort_small(t_data *data);
 
 #endif
