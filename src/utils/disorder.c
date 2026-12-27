@@ -3,32 +3,66 @@
 /*                                                        :::      ::::::::   */
 /*   disorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fatel-gh <fatel-gh@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+  +#+           */
-/*   Created: 2026/12/07 14:02:19 by fatel-gh          #+#    #+#             */
-/*   Updated: 2026/12/07 14:02:19 by fatel-gh         ###   ########.fr       */
+/*   By: anouisse <anouisse@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/23 16:23:25 by anouisse          #+#    #+#             */
+/*   Updated: 2026/12/26 12:00:00 by anouisse         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/push_swap.h"
 
-/* Fraction of inverted pairs: mistakes / (n*(n-1)/2). */
-double	compute_disorder(t_stack *a)
+static long	count_inversions(t_stack *s)
 {
-	(void)a;
-	return (0.0);
+	t_node	*i;
+	t_node	*j;
+	long	count;
+
+	count = 0;
+	i = s->head;
+	while (i)
+	{
+		j = i->next;
+		while (j)
+		{
+			if (i->value > j->value)
+				count++;
+			j = j->next;
+		}
+		i = i->next;
+	}
+	return (count);
 }
 
-/* Raw inversion count over the current stack a order. */
-int	count_inversions(t_stack *a)
+double	compute_disorder(t_stack *s)
 {
-	(void)a;
-	return (0);
+	long	total_pairs;
+
+	if (s->size < 2)
+		return (0.0);
+	total_pairs = (long)s->size * (s->size - 1) / 2;
+	return ((double)count_inversions(s) / total_pairs);
 }
 
-/* Threshold map: d<0.2 -> SIMPLE, d<0.5 -> MEDIUM, else COMPLEX. */
+int	is_sorted(t_stack *s)
+{
+	t_node	*cur;
+
+	cur = s->head;
+	while (cur && cur->next)
+	{
+		if (cur->value > cur->next->value)
+			return (0);
+		cur = cur->next;
+	}
+	return (1);
+}
+
 int	disorder_to_strategy(double d)
 {
-	(void)d;
-	return (0);
+	if (d < 0.2)
+		return (SIMPLE);
+	if (d < 0.5)
+		return (MEDIUM);
+	return (COMPLEX);
 }
