@@ -72,4 +72,3 @@ static void	rotate_to_top(t_stack *a, int pos)
 			rra(a);
 	}
 }
-

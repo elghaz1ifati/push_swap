@@ -25,15 +25,17 @@ typedef struct s_node
 	struct s_node	*prev;
 }	t_node;
 
+typedef struct s_bench	t_bench;
+
 typedef struct s_stack
 {
 	t_node	*head;
 	t_node	*tail;
 	int		size;
-	struct s_bench	*bench;
+	t_bench	*bench;
 }	t_stack;
 
-typedef struct s_bench
+struct s_bench
 {
 	int		sa;
 	int		sb;
@@ -48,7 +50,7 @@ typedef struct s_bench
 	int		rrr;
 	int		total;
 	double	disorder;
-}	t_bench;
+};
 
 enum e_op
 {
@@ -111,10 +113,8 @@ void	rrb(t_stack *b);
 void	rrr(t_stack *a, t_stack *b);
 
 /* initialization (Fati) */
-t_stack	*init_stack(void);
 void	init_ctx(t_ctx *ctx);
 int		fill_stack_a(t_stack *a, int value);
-void	init_stack_b(t_stack *b);
 void	assign_indexes(t_stack *a);
 
 /* algorithms (Fati) */
@@ -126,8 +126,7 @@ void	sort_adaptive(t_stack *a, t_stack *b);
 /* bench */
 void	bench_init(t_bench *bench);
 void	bench_count(t_bench *bench, int op);
-void	bench_print(t_bench *bench, double disorder);
-void	bench_report(t_bench *bench);
+void	bench_print(t_bench *bench, double disorder, int requested, int used);
 void	print_op(const char *op);
 
 /* disorder.c (Samad) */

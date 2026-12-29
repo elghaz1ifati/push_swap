@@ -4,6 +4,7 @@ CFLAGS	= -Wall -Wextra -Werror -Iincludes
 
 SRC		= src/main.c \
 		  src/bench.c \
+	  src/bench_report.c \
 		  src/stack/stack.c \
 		  src/parsing/init_stack.c \
 		  src/parsing/parse_args.c \
@@ -16,6 +17,7 @@ SRC		= src/main.c \
 		  src/utils/disorder.c \
 		  src/algorithms/simple.c \
 		  src/algorithms/medium.c \
+		  src/algorithms/medium_helpers.c \
 		  src/algorithms/complex.c \
 		  src/algorithms/adaptive.c
 
@@ -29,6 +31,8 @@ $(NAME): $(OBJ)
 %.o: %.c includes/push_swap.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
+src/algorithms/medium.o src/algorithms/medium_helpers.o: src/algorithms/medium_helpers.h
+
 clean:
 	rm -f $(OBJ)
 
@@ -40,7 +44,7 @@ re: fclean all
 
 bonus: checker
 
-checker: $(OBJ) bonus/checker_bonus.c bonus/checker_bonus.h
-	$(CC) $(CFLAGS) $(filter-out src/main.o,$(OBJ)) bonus/checker_bonus.c -o checker
+checker: $(OBJ) bonus/checker_bonus.c bonus/checker_ops.c bonus/checker_bonus.h
+	$(CC) $(CFLAGS) $(filter-out src/main.o,$(OBJ)) bonus/checker_bonus.c bonus/checker_ops.c -o checker
 
 .PHONY: all clean fclean re bonus

@@ -27,20 +27,6 @@ void	init_ctx(t_ctx *ctx)
 	ctx->show_bench = 0;
 }
 
-/* Allocate + zero a stack struct. */
-t_stack	*init_stack(void)
-{
-	t_stack	*s;
-
-	s = malloc(sizeof(t_stack));
-	if (!s)
-		return (NULL);
-	s->head = NULL;
-	s->tail = NULL;
-	s->size = 0;
-	return (s);
-}
-
 /* Allocate a single node with value + index = -1. */
 t_node	*new_node(int value)
 {
@@ -87,12 +73,4 @@ void	assign_indexes(t_stack *a)
 		}
 		cur = cur->next;
 	}
-}
-
-/* Init empty stack b ready to receive pushes. */
-void	init_stack_b(t_stack *b)
-{
-	b->head = NULL;
-	b->tail = NULL;
-	b->size = 0;
 }

@@ -13,6 +13,7 @@
 #include "../../includes/push_swap.h"
 
 static int	get_max_bits(int max_index);
+static int	find_max_index(t_stack *a);
 static void	radix_pass(t_stack *a, t_stack *b, int bit);
 static void	sort_small(t_stack *a, t_stack *b);
 
@@ -20,7 +21,6 @@ static void	sort_small(t_stack *a, t_stack *b);
 void	sort_complex(t_stack *a, t_stack *b)
 {
 	int	max_index;
-	t_node	*n;
 	int	bits;
 	int	i;
 
@@ -31,14 +31,7 @@ void	sort_complex(t_stack *a, t_stack *b)
 		sort_small(a, b);
 		return ;
 	}
-	max_index = 0;
-	n = a->head;
-	while (n)
-	{
-		if (n->index > max_index)
-			max_index = n->index;
-		n = n->next;
-	}
+	max_index = find_max_index(a);
 	bits = get_max_bits(max_index);
 	i = 0;
 	while (i < bits)
@@ -46,6 +39,22 @@ void	sort_complex(t_stack *a, t_stack *b)
 		radix_pass(a, b, i);
 		i++;
 	}
+}
+
+static int	find_max_index(t_stack *a)
+{
+	t_node	*node;
+	int		max_index;
+
+	max_index = 0;
+	node = a->head;
+	while (node)
+	{
+		if (node->index > max_index)
+			max_index = node->index;
+		node = node->next;
+	}
+	return (max_index);
 }
 
 /* Number of bits needed for max_index (radix passes). */

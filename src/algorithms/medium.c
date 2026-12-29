@@ -6,76 +6,52 @@
 /*   By: fatel-gh <fatel-gh@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:02:19 by fatel-gh          #+#    #+#             */
-/*   Updated: 2026/12/07 16:38:14 by fatel-gh         ###   ########.fr       */
+/*   Updated: 2026/12/30 00:00:00 by anouisse         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/push_swap.h"
+#include "medium_helpers.h"
 
-/* Entry: O(n*sqrt(n)) chunk/bucket sort. */
+static int	get_chunk_size(int size)
+{
+	int	chunk;
+
+	chunk = 1;
+	while (chunk < size / chunk)
+		chunk++;
+	return (chunk * 3);
+}
+
+static int	get_low_rank(int high, int chunk)
+{
+	int	low;
+
+	low = high - chunk + 1;
+	if (low < 0)
+		low = 0;
+	return (low);
+}
+
 void	sort_medium(t_stack *a, t_stack *b)
 {
 	int	chunk;
-	int	target;
-	int	pos;
-	int	i;
-	t_node	*n;
+	int	high;
+	int	low;
 
 	if (a->size < 2)
 		return ;
-	chunk = 1;
-	while (chunk * chunk < a->size)
-		chunk++;
-	target = chunk;
-	i = 0;
-	while (a->size)
+	if (a->size <= 5)
 	{
-		if (a->head->index < target)
-		{
-			pb(a, b);
-			i++;
-			if (i >= target)
-				target += chunk;
-		}
-		else
-			ra(a);
+		sort_simple(a, b);
+		return ;
 	}
-	while (b->size)
+	chunk = get_chunk_size(a->size);
+	high = a->size - 1;
+	while (high >= 0)
 	{
-		pos = 0;
-		i = 0;
-		n = b->head;
-		target = n->index;
-		while (n)
-		{
-			if (n->index > target)
-			{
-				target = n->index;
-				pos = i;
-			}
-			i++;
-			n = n->next;
-		}
-		i = pos;
-		if (i <= b->size / 2)
-		{
-			while (i--)
-				rb(b);
-		}
-		else
-		{
-			i = b->size - i;
-			while (i--)
-				rrb(b);
-		}
-		pa(a, b);
-	}
-	/* Rotate once more so ascending values start at the top. */
-	i = a->size;
-	while (i > 1 && a->head->index > a->tail->index)
-	{
-		rra(a);
-		i--;
+		low = get_low_rank(high, chunk);
+		medium_push_range(a, b, low, high);
+		medium_pop_range(a, b);
+		high -= chunk;
 	}
 }
-
