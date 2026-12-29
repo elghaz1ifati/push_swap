@@ -15,20 +15,28 @@
 /* Helper: detach head of `src` and prepend onto `dst` (no-op if src empty). */
 static void	push_node(t_stack *dst, t_stack *src)
 {
-	(void)dst;
-	(void)src;
+	t_node	*n;
+
+	n = pop_front(src);
+	if (n)
+		push_front(dst, n);
 }
 
 /* pa: push top of b onto a. */
 void	pa(t_stack *a, t_stack *b)
 {
-	(void)a;
-	(void)b;
+	push_node(a, b);
+	print_op("pa");
 }
 
 /* pb: push top of a onto b. */
 void	pb(t_stack *a, t_stack *b)
 {
-	(void)a;
-	(void)b;
+	push_node(b, a);
+	print_op("pb");
+}
+
+void	push(t_stack *dst, t_stack *src)
+{
+	push_node(dst, src);
 }

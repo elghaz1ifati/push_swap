@@ -93,8 +93,41 @@ int		ft_atoi_safe(const char *s, int *out);
 void	parse_args(t_ctx *ctx, int argc, char **argv);
 
 /* operations: rotate.c, reverse_rotate.c (Samad) */
+void	swap(t_stack *s);
+void	push(t_stack *dst, t_stack *src);
 void	rotate(t_stack *s);
 void	rev_rotate(t_stack *s);
+void	sa(t_stack *a);
+void	sb(t_stack *b);
+void	ss(t_stack *a, t_stack *b);
+void	pa(t_stack *a, t_stack *b);
+void	pb(t_stack *a, t_stack *b);
+void	ra(t_stack *a);
+void	rb(t_stack *b);
+void	rr(t_stack *a, t_stack *b);
+void	rra(t_stack *a);
+void	rrb(t_stack *b);
+void	rrr(t_stack *a, t_stack *b);
+
+/* initialization (Fati) */
+t_stack	*init_stack(void);
+void	init_ctx(t_ctx *ctx);
+int		fill_stack_a(t_stack *a, int value);
+void	init_stack_b(t_stack *b);
+void	assign_indexes(t_stack *a);
+
+/* algorithms (Fati) */
+void	sort_simple(t_stack *a, t_stack *b);
+void	sort_medium(t_stack *a, t_stack *b);
+void	sort_complex(t_stack *a, t_stack *b);
+void	sort_adaptive(t_stack *a, t_stack *b);
+
+/* bench */
+void	bench_init(t_bench *bench);
+void	bench_count(t_bench *bench, int op);
+void	bench_print(t_bench *bench, double disorder);
+void	bench_report(t_bench *bench);
+void	print_op(const char *op);
 
 /* disorder.c (Samad) */
 double	compute_disorder(t_stack *s);

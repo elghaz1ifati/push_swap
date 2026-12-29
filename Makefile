@@ -4,10 +4,10 @@ CFLAGS	= -Wall -Wextra -Werror -Iincludes
 
 SRC		= src/main.c \
 		  src/bench.c \
+		  src/stack/stack.c \
 		  src/parsing/init_stack.c \
 		  src/parsing/parse_args.c \
 		  src/parsing/atoi_safe.c \
-		  src/stack/stack.c \
 		  src/operations/swap.c \
 		  src/operations/push.c \
 		  src/operations/rotate.c \

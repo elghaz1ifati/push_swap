@@ -12,37 +12,64 @@
 
 #include "../../includes/push_swap.h"
 
+static int	find_min_pos(t_stack *a);
+static void	rotate_to_top(t_stack *a, int pos);
+
 /* Entry: O(n^2) selection/insertion sort using pa/pb/ra/rra. */
 void	sort_simple(t_stack *a, t_stack *b)
 {
-	(void)a;
-	(void)b;
+	while (!is_sorted(a))
+	{
+		rotate_to_top(a, find_min_pos(a));
+		if (!is_sorted(a))
+			pb(a, b);
+	}
+	while (b->size)
+		pa(a, b);
 }
 
 /* Return position (0-based from head) of the minimum in a. */
 static int	find_min_pos(t_stack *a)
 {
-	(void)a;
-	return (0);
+	t_node	*cur;
+	int		min;
+	int		pos;
+	int		i;
+
+	if (!a->head)
+		return (0);
+	cur = a->head;
+	min = cur->value;
+	pos = 0;
+	i = 0;
+	while (cur)
+	{
+		if (cur->value < min)
+		{
+			min = cur->value;
+			pos = i;
+		}
+		cur = cur->next;
+		i++;
+	}
+	return (pos);
 }
 
 /* Rotate stack so that position `pos` is on top (cheapest direction). */
 static void	rotate_to_top(t_stack *a, int pos)
 {
-	(void)a;
-	(void)pos;
+	int	moves;
+
+	if (pos <= a->size / 2)
+	{
+		while (pos--)
+			ra(a);
+	}
+	else
+	{
+		moves = a->size - pos;
+		while (moves--)
+			rra(a);
+	}
 }
 
-/* Push every node from a to b (used by some variants). */
-static void	push_all_to_b(t_stack *a, t_stack *b)
-{
-	(void)a;
-	(void)b;
-}
-
-/* Pull nodes back from b to a in sorted order. */
-static void	restore_from_b(t_stack *a, t_stack *b)
-{
-	(void)a;
-	(void)b;
-}

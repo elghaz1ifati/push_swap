@@ -6,7 +6,7 @@
 /*   By: anouisse <anouisse@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 16:23:25 by anouisse          #+#    #+#             */
-/*   Updated: 2026/12/26 12:00:00 by anouisse         ###   ########.fr       */
+/*   Updated: 2026/12/28 16:47:19 by anouisse         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,4 +25,23 @@ void	rotate(t_stack *s)
 	first->prev = s->tail;
 	first->next = NULL;
 	s->tail = first;
+}
+
+void	ra(t_stack *a)
+{
+	rotate(a);
+	print_op("ra");
+}
+
+void	rb(t_stack *b)
+{
+	rotate(b);
+	print_op("rb");
+}
+
+void	rr(t_stack *a, t_stack *b)
+{
+	rotate(a);
+	rotate(b);
+	print_op("rr");
 }

@@ -26,3 +26,22 @@ void	rev_rotate(t_stack *s)
 	last->prev = NULL;
 	s->head = last;
 }
+
+void	rra(t_stack *a)
+{
+	rev_rotate(a);
+	print_op("rra");
+}
+
+void	rrb(t_stack *b)
+{
+	rev_rotate(b);
+	print_op("rrb");
+}
+
+void	rrr(t_stack *a, t_stack *b)
+{
+	rev_rotate(a);
+	rev_rotate(b);
+	print_op("rrr");
+}

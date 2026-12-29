@@ -12,16 +12,24 @@
 
 #include "../../includes/push_swap.h"
 
+static int	resolve_strategy(double d);
+
 /* Compute disorder, then dispatch to simple/medium/complex. */
 void	sort_adaptive(t_stack *a, t_stack *b)
 {
-	(void)a;
-	(void)b;
+	int	sort_strategy;
+
+	sort_strategy = resolve_strategy(compute_disorder(a));
+	if (sort_strategy == SIMPLE)
+		sort_simple(a, b);
+	else if (sort_strategy == MEDIUM)
+		sort_medium(a, b);
+	else
+		sort_complex(a, b);
 }
 
 /* Thin wrapper around disorder_to_strategy for local use. */
 static int	resolve_strategy(double d)
 {
-	(void)d;
-	return (0);
+	return (disorder_to_strategy(d));
 }

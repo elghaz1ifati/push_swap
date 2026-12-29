@@ -15,31 +15,29 @@
 /* Entry: parse flags + args, init stacks, dispatch, free, exit. */
 int	main(int argc, char **argv)
 {
-	(void)argc;
-	(void)argv;
-	return (0);
-}
+	t_ctx	ctx;
 
-/* Map flags/argv to a strategy code (auto = computed from disorder). */
-static int	pick_strategy(t_flags *flags, t_stack *a)
-{
-	(void)flags;
-	(void)a;
+	if (argc < 2)
+		return (0);
+	init_ctx(&ctx);
+	parse_args(&ctx, argc, argv);
+	if (ctx.a.size)
+		assign_indexes(&ctx.a);
+	ctx.bench.disorder = compute_disorder(&ctx.a);
+	if (!is_sorted(&ctx.a))
+	{
+		if (ctx.strategy == ADAPTIVE)
+			ctx.strategy = disorder_to_strategy(ctx.bench.disorder);
+		if (ctx.strategy == SIMPLE)
+			sort_simple(&ctx.a, &ctx.b);
+		else if (ctx.strategy == MEDIUM)
+			sort_medium(&ctx.a, &ctx.b);
+		else
+			sort_complex(&ctx.a, &ctx.b);
+	}
+	if (ctx.show_bench)
+		bench_print(&ctx.bench, ctx.bench.disorder);
+	free_stack(&ctx.a);
+	free_stack(&ctx.b);
 	return (0);
-}
-
-/* Call the correct sort function for the chosen strategy. */
-static int	run_algorithm(t_stack *a, t_stack *b, int strategy)
-{
-	(void)a;
-	(void)b;
-	(void)strategy;
-	return (0);
-}
-
-/* Print op sequence / bench output according to flags. */
-static void	print_result(t_bench *bench, t_flags *flags)
-{
-	(void)bench;
-	(void)flags;
 }
