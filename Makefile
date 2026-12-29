@@ -8,6 +8,7 @@ SRC		= src/main.c \
 		  src/stack/stack.c \
 		  src/parsing/init_stack.c \
 		  src/parsing/parse_args.c \
+		  src/parsing/parse_arg.c \
 		  src/parsing/atoi_safe.c \
 		  src/operations/swap.c \
 		  src/operations/push.c \

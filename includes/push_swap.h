@@ -94,6 +94,7 @@ void	error_exit(t_ctx *ctx);
 /* parsing (Samad) */
 int		ft_atoi_safe(const char *s, int *out);
 void	parse_args(t_ctx *ctx, int argc, char **argv);
+int		parse_number_arg(t_ctx *ctx, char *arg);
 
 /* operations: rotate.c, reverse_rotate.c (Samad) */
 void	swap(t_stack *s);
