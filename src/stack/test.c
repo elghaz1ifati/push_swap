@@ -1,45 +1,66 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   test.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: anouisse <anouisse@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/29 18:00:00 by anouisse          #+#    #+#             */
+/*   Updated: 2026/12/29 18:00:00 by anouisse         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include <stdio.h>
 #include "../../includes/push_swap.h"
 
-int	main(void)
+static int	fill_stack(t_stack *stack)
 {
-	t_node	*node1;
-	t_node	*node2;
-	t_node	*node3;
-	t_node	*node4;
-	t_stack	*stack;
+	int		values[4];
+	int		i;
+	t_node	*node;
 
-	stack = malloc(sizeof(t_stack));
-	if (!stack)
-		return (1);
-	stack->head = NULL;
-	stack->tail = NULL;
-	stack->size = 0;
-	node1 = new_node(2);
-	node2 = new_node(4);
-	node3 = new_node(1);
-	node4 = new_node(3);
-	if (!node1 || !node2 || !node3 || !node4)
+	values[0] = 2;
+	values[1] = 4;
+	values[2] = 1;
+	values[3] = 3;
+	i = 0;
+	while (i < 4)
 	{
-		free(node1);
-		free(node2);
-		free(node3);
-		free(node4);
-		free(stack);
-		return (1);
+		node = new_node(values[i]);
+		if (!node)
+			return (0);
+		add_back(stack, node);
+		i++;
 	}
-	add_back(stack, node1);
-	add_back(stack, node2);
-	add_back(stack, node3);
-	add_back(stack, node4);
-	t_node	*temp = stack->head;
-	while (temp)
-	{
-		printf("%d\n", temp->value);
-		temp = temp->next;
-	}
-	free_stack(stack);
-	free(stack);
-	return (0);
+	return (1);
 }
 
+static void	print_stack(t_stack *stack)
+{
+	t_node	*node;
+
+	node = stack->head;
+	while (node)
+	{
+		printf("%d\n", node->value);
+		node = node->next;
+	}
+}
+
+int	main(void)
+{
+	t_stack	stack;
+
+	stack.head = NULL;
+	stack.tail = NULL;
+	stack.size = 0;
+	stack.bench = NULL;
+	if (!fill_stack(&stack))
+	{
+		free_stack(&stack);
+		return (1);
+	}
+	print_stack(&stack);
+	free_stack(&stack);
+	return (0);
+}
