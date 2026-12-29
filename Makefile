@@ -34,7 +34,13 @@ clean:
 
 fclean: clean
 	rm -f $(NAME)
+	rm -f checker
 
 re: fclean all
 
-.PHONY: all clean fclean re
+bonus: checker
+
+checker: $(OBJ) bonus/checker_bonus.c bonus/checker_bonus.h
+	$(CC) $(CFLAGS) $(filter-out src/main.o,$(OBJ)) bonus/checker_bonus.c -o checker
+
+.PHONY: all clean fclean re bonus

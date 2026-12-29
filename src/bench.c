@@ -12,6 +12,20 @@
 
 #include "../includes/push_swap.h"
 
+static void	bench_put_disorder(double disorder)
+{
+	int	hundredths;
+
+	hundredths = (int)(disorder * 100.0 + 0.5);
+	if (hundredths > 100)
+		hundredths = 100;
+	ft_putnbr_fd(hundredths / 100, 2);
+	ft_putstr_fd(".", 2);
+	if (hundredths % 100 < 10)
+		ft_putstr_fd("0", 2);
+	ft_putnbr_fd(hundredths % 100, 2);
+}
+
 /* Zero all counters in the bench struct. */
 void	bench_init(t_bench *bench)
 {
@@ -62,14 +76,40 @@ void	bench_count(t_bench *bench, int op)
 void	bench_print(t_bench *bench, double disorder)
 {
 	ft_putstr_fd("[bench] disorder: ", 2);
-	(void)bench;
-	(void)disorder;
+	bench_put_disorder(disorder);
+	ft_putstr_fd("\n", 2);
+	ft_putstr_fd("[bench] sa: ", 2);
+	ft_putnbr_fd(bench->sa, 2);
+	ft_putstr_fd(" sb: ", 2);
+	ft_putnbr_fd(bench->sb, 2);
+	ft_putstr_fd(" ss: ", 2);
+	ft_putnbr_fd(bench->ss, 2);
+	ft_putstr_fd(" pa: ", 2);
+	ft_putnbr_fd(bench->pa, 2);
+	ft_putstr_fd(" pb: ", 2);
+	ft_putnbr_fd(bench->pb, 2);
+	ft_putstr_fd(" ra: ", 2);
+	ft_putnbr_fd(bench->ra, 2);
+	ft_putstr_fd(" rb: ", 2);
+	ft_putnbr_fd(bench->rb, 2);
+	ft_putstr_fd(" rr: ", 2);
+	ft_putnbr_fd(bench->rr, 2);
+	ft_putstr_fd(" rra: ", 2);
+	ft_putnbr_fd(bench->rra, 2);
+	ft_putstr_fd(" rrb: ", 2);
+	ft_putnbr_fd(bench->rrb, 2);
+	ft_putstr_fd(" rrr: ", 2);
+	ft_putnbr_fd(bench->rrr, 2);
+	ft_putstr_fd("\n", 2);
+	bench_report(bench);
 }
 
 /* Formatted final summary. */
 void	bench_report(t_bench *bench)
 {
-	(void)bench;
+	ft_putstr_fd("[bench] total: ", 2);
+	ft_putnbr_fd(bench->total, 2);
+	ft_putstr_fd("\n", 2);
 }
 
 /* Write op string + '\n' to stdout. */

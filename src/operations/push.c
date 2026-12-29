@@ -26,6 +26,8 @@ static void	push_node(t_stack *dst, t_stack *src)
 void	pa(t_stack *a, t_stack *b)
 {
 	push_node(a, b);
+	if (a && a->bench)
+		bench_count(a->bench, PA);
 	print_op("pa");
 }
 
@@ -33,6 +35,8 @@ void	pa(t_stack *a, t_stack *b)
 void	pb(t_stack *a, t_stack *b)
 {
 	push_node(b, a);
+	if (b && b->bench)
+		bench_count(b->bench, PB);
 	print_op("pb");
 }
 

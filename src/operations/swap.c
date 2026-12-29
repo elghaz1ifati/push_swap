@@ -37,6 +37,8 @@ static void	swap_top(t_stack *s)
 void	sa(t_stack *a)
 {
 	swap_top(a);
+	if (a && a->bench)
+		bench_count(a->bench, SA);
 	print_op("sa");
 }
 
@@ -44,6 +46,8 @@ void	sa(t_stack *a)
 void	sb(t_stack *b)
 {
 	swap_top(b);
+	if (b && b->bench)
+		bench_count(b->bench, SB);
 	print_op("sb");
 }
 
@@ -52,6 +56,8 @@ void	ss(t_stack *a, t_stack *b)
 {
 	swap_top(a);
 	swap_top(b);
+	if (a && a->bench)
+		bench_count(a->bench, SS);
 	print_op("ss");
 }
 

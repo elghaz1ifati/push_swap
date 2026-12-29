@@ -30,12 +30,16 @@ void	rev_rotate(t_stack *s)
 void	rra(t_stack *a)
 {
 	rev_rotate(a);
+	if (a && a->bench)
+		bench_count(a->bench, RRA);
 	print_op("rra");
 }
 
 void	rrb(t_stack *b)
 {
 	rev_rotate(b);
+	if (b && b->bench)
+		bench_count(b->bench, RRB);
 	print_op("rrb");
 }
 
@@ -43,5 +47,7 @@ void	rrr(t_stack *a, t_stack *b)
 {
 	rev_rotate(a);
 	rev_rotate(b);
+	if (a && a->bench)
+		bench_count(a->bench, RRR);
 	print_op("rrr");
 }

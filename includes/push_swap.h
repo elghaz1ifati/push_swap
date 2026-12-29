@@ -30,6 +30,7 @@ typedef struct s_stack
 	t_node	*head;
 	t_node	*tail;
 	int		size;
+	struct s_bench	*bench;
 }	t_stack;
 
 typedef struct s_bench

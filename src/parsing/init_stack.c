@@ -21,6 +21,8 @@ void	init_ctx(t_ctx *ctx)
 	ctx->b.tail = NULL;
 	ctx->b.size = 0;
 	bench_init(&ctx->bench);
+	ctx->a.bench = &ctx->bench;
+	ctx->b.bench = &ctx->bench;
 	ctx->strategy = ADAPTIVE;
 	ctx->show_bench = 0;
 }
