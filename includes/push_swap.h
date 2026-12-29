@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*                                           :+:      :+:    :+:   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fatel-gh <fatel-gh@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: anouisse <anouisse@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/07 14:38:08 by fatel-gh          #+#    #+#             */
-/*   Updated: 2026/12/07 14:38:09 by fatel-gh         ###   ########.fr       */
+/*   Created: 2026/12/23 16:23:25 by anouisse          #+#    #+#             */
+/*   Updated: 2026/12/26 12:00:00 by anouisse         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,15 +55,59 @@ typedef struct s_bench
 	double	disorder;
 }	t_bench;
 
+enum e_op
+{
+	SA,
+	SB,
+	SS,
+	PA,
+	PB,
+	RA,
+	RB,
+	RR,
+	RRA,
+	RRB,
+	RRR
+};
+
+enum e_strategy
+{
+	ADAPTIVE,
+	SIMPLE,
+	MEDIUM,
+	COMPLEX
+};
+
+typedef struct s_ctx
+{
+	t_stack	a;
+	t_stack	b;
+	t_bench	bench;
+	int		strategy;
+	int		show_bench;
+}	t_ctx;
+
+/* utils.c (Samad) */
 int		ft_strlen(const char *s);
 int		ft_strcmp(const char *a, const char *b);
 void	ft_putstr_fd(const char *s, int fd);
 void	ft_putnbr_fd(int n, int fd);
+void	error_exit(t_ctx *ctx);
 
-/* parsing */
+/* parsing (Samad) */
 int		ft_atoi_safe(const char *s, int *out);
+void	parse_args(t_ctx *ctx, int argc, char **argv);
 
-// stack
+/* operations: rotate.c, reverse_rotate.c (Samad) */
+void	rotate(t_stack *s);
+void	rev_rotate(t_stack *s);
+
+/* disorder.c (Samad) */
+double	compute_disorder(t_stack *s);
+int		is_sorted(t_stack *s);
+int		disorder_to_strategy(double d);
+
+/* stack.c (Fati) */
 t_node	*new_node(int content);
 void	add_back(t_stack *stack, t_node *node);
 void	push_front(t_stack *stack, t_node *node);
