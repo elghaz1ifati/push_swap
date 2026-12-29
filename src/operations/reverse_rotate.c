@@ -15,6 +15,7 @@
 void	rev_rotate(t_stack *s)
 {
 	t_node	*last;
+<<<<<<< HEAD
 
 	if (s->size < 2)
 		return ;
@@ -50,4 +51,16 @@ void	rrr(t_stack *a, t_stack *b)
 	if (a && a->bench)
 		bench_count(a->bench, RRR);
 	print_op("rrr");
+=======
+
+	if (s->size < 2)
+		return ;
+	last = s->tail;
+	s->tail = last->prev;
+	s->tail->next = NULL;
+	last->next = s->head;
+	s->head->prev = last;
+	last->prev = NULL;
+	s->head = last;
+>>>>>>> 982178b5e2a20e84c31a946f58bb32bfee687e27
 }
