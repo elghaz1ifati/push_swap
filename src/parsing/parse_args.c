@@ -56,6 +56,39 @@ static void	add_number(t_ctx *ctx, const char *arg)
 	add_back(&ctx->a, node);
 }
 
+static int	is_whitespace(char c)
+{
+	return (c == ' ' || c == '\t' || c == '\n'
+		|| c == '\r' || c == '\v' || c == '\f');
+}
+
+static int	parse_number_arg(t_ctx *ctx, char *arg)
+{
+	int		i;
+	int		start;
+	char	c;
+	int		count;
+
+	i = 0;
+	count = 0;
+	while (arg[i])
+	{
+		while (arg[i] && is_whitespace(arg[i]))
+			i++;
+		if (!arg[i])
+			break ;
+		start = i;
+		while (arg[i] && !is_whitespace(arg[i]))
+			i++;
+		c = arg[i];
+		arg[i] = '\0';
+		add_number(ctx, arg + start);
+		arg[i] = c;
+		count++;
+	}
+	return (count);
+}
+
 void	parse_args(t_ctx *ctx, int argc, char **argv)
 {
 	int	i;
@@ -68,8 +101,8 @@ void	parse_args(t_ctx *ctx, int argc, char **argv)
 			if (!set_flag(ctx, argv[i]))
 				error_exit(ctx);
 		}
-		else
-			add_number(ctx, argv[i]);
+		else if (!parse_number_arg(ctx, argv[i]))
+			error_exit(ctx);
 		i++;
 	}
 }
