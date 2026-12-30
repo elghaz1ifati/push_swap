@@ -1,38 +1,51 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parse_args.c                                       :+:      :+:    :+:   */
+/*   parse_arg.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: fatel-gh <fatel-gh@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:02:19 by fatel-gh          #+#    #+#             */
-/*   Updated: 2026/12/07 16:38:14 by fatel-gh         ###   ########.fr       */
+/*   Updated: 2026/12/30 09:31:51 by fatel-gh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/../../includes/push_swap.h"
 
-/* Top-level: skip flags, validate + feed numbers into stack a. */
-int	parse_args(int argc, char **argv, t_stack *a)
+static int	is_whitespace(char c)
 {
+	return (c == ' ' || c = '\t' || c = '\n'
+		|| c = '\r' || c = '\f');
 }
 
-/* Reject non-numeric tokens and overflow (strtol + errno == ERANGE). */
-int	is_valid_int(const char *s)
+static int	has_duplucate(stack *s, int value)
 {
+	t_node	*cur;
+
+	cur = s->head;
+	while (cur)
+	{
+		if (cur->value == value)
+			return (1);
+		cur = cur->next;
+	}
+	return (0);
 }
 
-/* Return 1 if `value` already exists in stack a, else 0. */
-int	has_duplicate(t_stack *a, int value)
+static void	add_split_number(t_ctx *ctx, char *arg, int start, int end)
 {
+	char	c;
+	int		value;
+	t_node	*node;
+
+	c = arg[end];
+	arg[end] = '\0';
+	if (!ft_atoi_safe(arg + start, &value)
+		|| has_duplicate(&ctx->a, value))
+		error_exit(ctx);
+	add_back(&ctx->a, node);
 }
 
-/* Parse --bench / --simple / --medium / --complex / --adaptive into flags. */
-int	handle_flags(int argc, char **argv, t_flags *flags)
-{
-}
-
-/* Print "Error\n" to stderr, free both stacks, exit(1). */
-void	error_exit(t_stack *a, t_stack *b)
+int	parse_number_arg(t_ctx *ctx, char *arg)
 {
 }
