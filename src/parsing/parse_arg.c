@@ -48,4 +48,23 @@ static void	add_split_number(t_ctx *ctx, char *arg, int start, int end)
 
 int	parse_number_arg(t_ctx *ctx, char *arg)
 {
+	int	i;
+	int	start;
+	int	count;
+
+	i = 0;
+	count = 0;
+	while (arg[i])
+	{
+		while (arg[i] && is_whitspace(arg[i]))
+			i++;
+		if (!arg[i])
+			break ;
+		start = i;
+		while (arg[i] && !is_whitspace(arg[i]))
+			i++;
+		add_split_number(ctx, arg, start, i);
+		count++;
+	}
+	return (count);
 }
