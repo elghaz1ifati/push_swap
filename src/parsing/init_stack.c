@@ -21,8 +21,16 @@ t_stack	*init_stack(void)
 /* Allocate a single node with value + index = -1. */
 t_node	*new_node(int value)
 {
-	(void)value;
-	return (NULL);
+	t_node	*node;
+
+	node = malloc(sizeof(*node));
+	if (!node)
+		return (NULL);
+	node->value = value;
+	node->index = -1;
+	node->next = NULL;
+	node->prev = NULL;
+	return (node);
 }
 
 /* Append `value` to tail of stack a (preserves input order). */

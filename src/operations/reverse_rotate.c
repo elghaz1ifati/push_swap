@@ -3,36 +3,26 @@
 /*                                                        :::      ::::::::   */
 /*   reverse_rotate.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fatel-gh <fatel-gh@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: anouisse <anouisse@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/07 14:02:19 by fatel-gh          #+#    #+#             */
-/*   Updated: 2026/12/07 16:38:14 by fatel-gh         ###   ########.fr       */
+/*   Created: 2026/12/23 16:23:25 by anouisse          #+#    #+#             */
+/*   Updated: 2026/12/26 12:00:00 by anouisse         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/push_swap.h"
 
-/* Helper: move tail -> head of `s` (no-op if size < 2). */
-static void	rotate_down(t_stack *s)
+void	rev_rotate(t_stack *s)
 {
-	(void)s;
-}
+	t_node	*last;
 
-/* rra: last element of a becomes first. */
-void	rra(t_stack *a)
-{
-	(void)a;
-}
-
-/* rrb: last element of b becomes first. */
-void	rrb(t_stack *b)
-{
-	(void)b;
-}
-
-/* rrr: rra + rrb (counts as ONE operation). */
-void	rrr(t_stack *a, t_stack *b)
-{
-	(void)a;
-	(void)b;
+	if (s->size < 2)
+		return ;
+	last = s->tail;
+	s->tail = last->prev;
+	s->tail->next = NULL;
+	last->next = s->head;
+	s->head->prev = last;
+	last->prev = NULL;
+	s->head = last;
 }

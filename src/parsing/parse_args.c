@@ -3,36 +3,73 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fatel-gh <fatel-gh@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: anouisse <anouisse@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/07 14:02:19 by fatel-gh          #+#    #+#             */
-/*   Updated: 2026/12/07 16:38:14 by fatel-gh         ###   ########.fr       */
+/*   Created: 2026/12/23 16:23:25 by anouisse          #+#    #+#             */
+/*   Updated: 2026/12/26 12:00:00 by anouisse         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/../../includes/push_swap.h"
+#include "../../includes/push_swap.h"
 
-/* Top-level: skip flags, validate + feed numbers into stack a. */
-int	parse_args(int argc, char **argv, t_stack *a)
+static int	set_flag(t_ctx *ctx, const char *arg)
 {
+	if (ft_strcmp(arg, "--bench") == 0)
+		ctx->show_bench = 1;
+	else if (ft_strcmp(arg, "--simple") == 0)
+		ctx->strategy = SIMPLE;
+	else if (ft_strcmp(arg, "--medium") == 0)
+		ctx->strategy = MEDIUM;
+	else if (ft_strcmp(arg, "--complex") == 0)
+		ctx->strategy = COMPLEX;
+	else if (ft_strcmp(arg, "--adaptive") == 0)
+		ctx->strategy = ADAPTIVE;
+	else
+		return (0);
+	return (1);
 }
 
-/* Reject non-numeric tokens and overflow (strtol + errno == ERANGE). */
-int	is_valid_int(const char *s)
+static int	has_duplicate(t_stack *s, int value)
 {
+	t_node	*cur;
+
+	cur = s->head;
+	while (cur)
+	{
+		if (cur->value == value)
+			return (1);
+		cur = cur->next;
+	}
+	return (0);
 }
 
-/* Return 1 if `value` already exists in stack a, else 0. */
-int	has_duplicate(t_stack *a, int value)
+static void	add_number(t_ctx *ctx, const char *arg)
 {
+	int		value;
+	t_node	*node;
+
+	if (!ft_atoi_safe(arg, &value) || has_duplicate(&ctx->a, value))
+		error_exit(ctx);
+	node = new_node(value);
+	if (!node)
+		error_exit(ctx);
+	add_back(&ctx->a, node);
 }
 
-/* Parse --bench / --simple / --medium / --complex / --adaptive into flags. */
-int	handle_flags(int argc, char **argv, t_flags *flags)
+void	parse_args(t_ctx *ctx, int argc, char **argv)
 {
-}
+	int	i;
 
-/* Print "Error\n" to stderr, free both stacks, exit(1). */
-void	error_exit(t_stack *a, t_stack *b)
-{
+	i = 1;
+	while (i < argc)
+	{
+		if (argv[i][0] == '-' && argv[i][1] == '-')
+		{
+			if (!set_flag(ctx, argv[i]))
+				error_exit(ctx);
+		}
+		else
+			add_number(ctx, argv[i]);
+		i++;
+	}
 }
