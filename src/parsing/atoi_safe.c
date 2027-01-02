@@ -14,7 +14,7 @@
 
 static int	digits_to_int(const char *s, int sign, int *out)
 {
-	int64_t	res;
+	long	res;
 
 	if (!*s)
 		return (0);
@@ -24,7 +24,7 @@ static int	digits_to_int(const char *s, int sign, int *out)
 		if (*s < '0' || *s > '9')
 			return (0);
 		res = res * 10 + (*s - '0');
-		if (res > (int64_t)INT_MAX + (sign == -1))
+		if (res > (long)INT_MAX + (sign == -1))
 			return (0);
 		s++;
 	}

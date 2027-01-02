@@ -42,7 +42,7 @@ void	ft_putstr_fd(const char *s, int fd)
 void	ft_putnbr_fd(int n, int fd)
 {
 	char	c;
-	int64_t	nb;
+	long	nb;
 
 	nb = n;
 	if (nb < 0)

@@ -12,43 +12,65 @@
 
 #include "../../includes/push_swap.h"
 
-/* Allocate + zero a stack struct. */
-t_stack	*init_stack(void)
+void	init_ctx(t_ctx *ctx)
 {
-	return (NULL);
+	ctx->a.head = NULL;
+	ctx->a.tail = NULL;
+	ctx->a.size = 0;
+	ctx->b.head = NULL;
+	ctx->b.tail = NULL;
+	ctx->b.size = 0;
+	bench_init(&ctx->bench);
+	ctx->a.bench = &ctx->bench;
+	ctx->b.bench = &ctx->bench;
+	ctx->strategy = ADAPTIVE;
+	ctx->show_bench = 0;
 }
 
 /* Allocate a single node with value + index = -1. */
 t_node	*new_node(int value)
 {
-	t_node	*node;
+	t_node	*n;
 
-	node = malloc(sizeof(*node));
-	if (!node)
+	n = malloc(sizeof(t_node));
+	if (!n)
 		return (NULL);
-	node->value = value;
-	node->index = -1;
-	node->next = NULL;
-	node->prev = NULL;
-	return (node);
+	n->value = value;
+	n->index = -1;
+	n->next = NULL;
+	n->prev = NULL;
+	return (n);
 }
 
 /* Append `value` to tail of stack a (preserves input order). */
 int	fill_stack_a(t_stack *a, int value)
 {
-	(void)a;
-	(void)value;
-	return (0);
+	t_node	*n;
+
+	n = new_node(value);
+	if (!n)
+		return (0);
+	add_back(a, n);
+	return (1);
 }
 
 /* Rank values 0..n-1 (used by complex/radix sort). */
 void	assign_indexes(t_stack *a)
 {
-	(void)a;
-}
+	t_node	*cur;
+	t_node	*other;
 
-/* Init empty stack b ready to receive pushes. */
-void	init_stack_b(t_stack *b)
-{
-	(void)b;
+	cur = a->head;
+	while (cur)
+	{
+		cur->index = 0;
+		other = a->head;
+		while (other)
+		{
+			if (other->value < cur->value)
+				cur->index++;
+			other = other->next;
+		}
+		cur = cur->next;
+	}
 }

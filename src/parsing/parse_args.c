@@ -29,33 +29,6 @@ static int	set_flag(t_ctx *ctx, const char *arg)
 	return (1);
 }
 
-static int	has_duplicate(t_stack *s, int value)
-{
-	t_node	*cur;
-
-	cur = s->head;
-	while (cur)
-	{
-		if (cur->value == value)
-			return (1);
-		cur = cur->next;
-	}
-	return (0);
-}
-
-static void	add_number(t_ctx *ctx, const char *arg)
-{
-	int		value;
-	t_node	*node;
-
-	if (!ft_atoi_safe(arg, &value) || has_duplicate(&ctx->a, value))
-		error_exit(ctx);
-	node = new_node(value);
-	if (!node)
-		error_exit(ctx);
-	add_back(&ctx->a, node);
-}
-
 void	parse_args(t_ctx *ctx, int argc, char **argv)
 {
 	int	i;
@@ -68,8 +41,8 @@ void	parse_args(t_ctx *ctx, int argc, char **argv)
 			if (!set_flag(ctx, argv[i]))
 				error_exit(ctx);
 		}
-		else
-			add_number(ctx, argv[i]);
+		else if (!parse_number_arg(ctx, argv[i]))
+			error_exit(ctx);
 		i++;
 	}
 }
